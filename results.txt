@@ -1,0 +1,90 @@
+Eyub Celebioglu
+
+Pour la matrice du Td : 
+/*
+    int matrice[N*N] = {
+    0, 1, 0, 0, 1, 0, 1, 0,
+    1, 0, 0, 0, 1, 1, 0, 0,
+    0, 0, 0, 0, 1, 1, 1, 1,
+    0, 0, 0, 0, 1, 0, 0, 0,
+    1, 1, 1, 1, 0, 0, 1, 0,
+    0, 1, 1, 0, 0, 0, 1, 0,
+    1, 0, 1, 0, 1, 1, 0, 0,
+    0, 0, 1, 0, 0, 0, 0, 0
+    };*/
+
+resultat du terminal :     
+eyub@MacBook-Pro-de-eyub build % ./base
+Number of CL platforms: 1
+CL platform is by: Apple
+Vendor ID:			16925952
+Max compute units:		48
+Max work item dimensions:	3
+Max work item sizes:		( 256, 256, 256 )
+Max work group size:		256
+Max clock requency:		1000 MHz
+Max mem alloc size:		384 MB
+
+trace CPU : 24
+nb triangle CPU : 4
+trace GPU : 24
+nb triangle GPU : 4
+temps CPU : 0 ms
+temps GPU : 11 ms
+
+J'imagine que pour les petites matrice le fait de creer des buffers echanger de la data entre gpu et cpu prend plus
+de temps que calculer direcement avec le cpu. 
+Ici c'était juste pour voir si mes algo retourne la meme chose que l'implementation avec le CPU. 
+
+Passons donc au benchmark avec des matrice de taille 1024x1024, sur des matrice de type : 
+
+0 1 1 1 1 1 n...
+1 0 1 1 1 1 n...
+1 1 0 1 1 1 n...
+n . . .. . . . .
+
+Pour n = 1024 : 
+
+eyub@MacBook-Pro-de-eyub build % ./base
+Number of CL platforms: 1
+CL platform is by: Apple
+Vendor ID:			16925952
+Max compute units:		48
+Max work item dimensions:	3
+Max work item sizes:		( 256, 256, 256 )
+Max work group size:		256
+Max clock requency:		1000 MHz
+Max mem alloc size:		384 MB
+
+trace CPU : 1070598144
+nb triangle CPU : 178433024
+trace GPU : 1070598144
+nb triangle GPU : 178433024
+temps CPU : 19777 ms
+temps GPU : 375 ms
+
+on peut voir que le GPU est tres tres rapide contrairement au CPU
+
+Testons pour n = 2048 :
+
+eyub@MacBook-Pro-de-eyub build % ./base
+Number of CL platforms: 1
+CL platform is by: Apple
+Vendor ID:			16925952
+Max compute units:		48
+Max work item dimensions:	3
+Max work item sizes:		( 256, 256, 256 )
+Max work group size:		256
+Max clock requency:		1000 MHz
+Max mem alloc size:		384 MB
+
+trace CPU : -12578816
+nb triangle CPU : -2096469
+trace GPU : -12578816
+nb triangle GPU : -2096469
+temps CPU : 264347 ms
+temps GPU : 2938 ms
+
+On peut voir que sur des matries qui sont enorme, le CPU met 100x plus de temps que le CPU. 
+Ici on peut voir la trace est negatif en terme de chiffre car on a depasser la limites des intiger ? ou je ne sais pas pourquoi 
+si c'est pas ca car on etait sur une matrice tellement grand que la faire ^2 puis ensuite remultiplier doit prendre enormement de temps.
